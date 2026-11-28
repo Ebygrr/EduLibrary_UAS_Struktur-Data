@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masuk - EduLibrary</title><link rel="stylesheet" href="/static/css/style.css"></head>
+<body class="auth-body"><div class="auth-card">
+  <h1>📚 EduLibrary</h1><p class="sub">Sistem Peminjaman Buku Kampus</p>
+  <div class="tabs"><button id="tab-login" class="on" onclick="tab('login')">Masuk</button><button id="tab-reg" onclick="tab('reg')">Daftar</button></div>
+  <form id="f-login"><input id="l-user" placeholder="Username" autocomplete="username" required>
+    <input id="l-pass" type="password" placeholder="Password" autocomplete="current-password" required><button>Masuk</button></form>
+  <form id="f-reg" style="display:none"><input id="r-nama" placeholder="Nama lengkap" required>
+    <input id="r-user" placeholder="Username (huruf/angka)" required><input id="r-pass" type="password" placeholder="Password (min. 6)" required>
+    <select id="r-role"><option value="mahasiswa">Mahasiswa</option><option value="dosen">Dosen</option></select><button>Daftar</button></form>
+  <p id="msg" class="msg"></p>
+  <p class="hint">Akun demo: <b>admin/admin123</b> · <b>mahasiswa/mhs123</b> · <b>dosen/dosen123</b></p>
+</div>
+<script>
+const $ = id => document.getElementById(id), msg = (t, ok) => { $('msg').textContent = t; $('msg').className = 'msg ' + (ok ? 'good' : ''); };
+function tab(t) { $('f-login').style.display = t === 'login' ? '' : 'none'; $('f-reg').style.display = t === 'reg' ? '' : 'none';
+  $('tab-login').classList.toggle('on', t === 'login'); $('tab-reg').classList.toggle('on', t === 'reg'); msg(''); }
+async function post(url, body) { const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); return [r.ok, await r.json()]; }
+$('f-login').onsubmit = async e => { e.preventDefault(); const [ok, d] = await post('/api/login', { username: $('l-user').value, password: $('l-pass').value });
+  ok ? location.href = '/' : msg(d.error); };
+$('f-reg').onsubmit = async e => { e.preventDefault(); const [ok, d] = await post('/api/register', { nama: $('r-nama').value, username: $('r-user').value, password: $('r-pass').value, role: $('r-role').value });
+  if (ok) { tab('login'); $('l-user').value = $('r-user').value; msg('Pendaftaran berhasil, silakan masuk.', true); } else msg(d.error); };
+</script></body></html>
