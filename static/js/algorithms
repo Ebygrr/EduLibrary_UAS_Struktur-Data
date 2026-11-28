@@ -1,0 +1,89 @@
+/* ===== ALGORITMA SEARCHING & SORTING ===== */
+const FIELD = { kode: 'kodeBuku', judul: 'judul', penulis: 'penulis', stok: 'stok', tahun: 'tahunTerbit' };
+const val = (o, key) => {
+    const v = o[FIELD[key]];
+    return typeof v === 'number' || /^\d+$/.test(v) ? Number(v) : String(v).toLowerCase();
+};
+const cmp = (a, b, key) => { const x = val(a, key), y = val(b, key); return x < y ? -1 : x > y ? 1 : 0; };
+
+/* --- SEARCHING --- */
+// Linear Search: O(n), pencarian sebagian kata (substring)
+function linearSearch(arr, query, type) {
+    const q = query.toLowerCase(), res = []; let steps = 0;
+    for (const item of arr) { steps++; if (String(item[FIELD[type]]).toLowerCase().includes(q)) res.push(item); }
+    return { results: res, steps };
+}
+// Binary Search: O(log n), array HARUS terurut berdasarkan kode (exact match)
+function binarySearch(arr, code) {
+    const sorted = quickSort(arr, 'kode', { c: 0, s: 0 }); // pastikan terurut
+    const target = code.toLowerCase(); let lo = 0, hi = sorted.length - 1, steps = 0;
+    while (lo <= hi) {
+        steps++;
+        const mid = (lo + hi) >> 1, cur = sorted[mid].kodeBuku.toLowerCase();
+        if (cur === target) return { results: [sorted[mid]], steps };
+        cur < target ? lo = mid + 1 : hi = mid - 1;
+    }
+    return { results: [], steps };
+}
+
+/* --- SORTING (semua mengembalikan salinan; m = {c: perbandingan}) --- */
+function bubbleSort(arr, key, m) {
+    const a = [...arr];
+    for (let i = 0; i < a.length - 1; i++) {
+        let swapped = false;
+        for (let j = 0; j < a.length - i - 1; j++) {
+            m.c++;
+            if (cmp(a[j], a[j + 1], key) > 0) { [a[j], a[j + 1]] = [a[j + 1], a[j]]; swapped = true; }
+        }
+        if (!swapped) break;
+    }
+    return a;
+}
+function selectionSort(arr, key, m) {
+    const a = [...arr];
+    for (let i = 0; i < a.length - 1; i++) {
+        let min = i;
+        for (let j = i + 1; j < a.length; j++) { m.c++; if (cmp(a[j], a[min], key) < 0) min = j; }
+        if (min !== i) [a[i], a[min]] = [a[min], a[i]];
+    }
+    return a;
+}
+function insertionSort(arr, key, m) {
+    const a = [...arr];
+    for (let i = 1; i < a.length; i++) {
+        const cur = a[i]; let j = i - 1;
+        while (j >= 0) { m.c++; if (cmp(a[j], cur, key) > 0) { a[j + 1] = a[j]; j--; } else break; }
+        a[j + 1] = cur;
+    }
+    return a;
+}
+function mergeSort(arr, key, m) {
+    if (arr.length <= 1) return [...arr];
+    const mid = arr.length >> 1;
+    const L = mergeSort(arr.slice(0, mid), key, m), R = mergeSort(arr.slice(mid), key, m);
+    const out = []; let i = 0, j = 0;
+    while (i < L.length && j < R.length) { m.c++; out.push(cmp(L[i], R[j], key) <= 0 ? L[i++] : R[j++]); }
+    return out.concat(L.slice(i), R.slice(j));
+}
+function quickSort(arr, key, m) {
+    if (arr.length <= 1) return [...arr];
+    const pivot = arr[arr.length >> 1], less = [], eq = [], more = [];
+    for (const x of arr) { m.c++; const r = cmp(x, pivot, key); (r < 0 ? less : r > 0 ? more : eq).push(x); }
+    return [...quickSort(less, key, m), ...eq, ...quickSort(more, key, m)];
+}
+
+const SORTERS = {
+    bubble:    { fn: bubbleSort,    name: 'Bubble Sort',    big: 'O(n²)' },
+    selection: { fn: selectionSort, name: 'Selection Sort', big: 'O(n²)' },
+    insertion: { fn: insertionSort, name: 'Insertion Sort', big: 'O(n²), terbaik O(n)' },
+    merge:     { fn: mergeSort,     name: 'Merge Sort',     big: 'O(n log n)' },
+    quick:     { fn: quickSort,     name: 'Quick Sort',     big: 'O(n log n), terburuk O(n²)' }
+};
+// Jalankan sort + ukur waktu & jumlah perbandingan (Analisis Big-O)
+function runSort(algo, arr, key, desc = false) {
+    const m = { c: 0 }, t0 = performance.now();
+    let out = SORTERS[algo].fn(arr, key, m);
+    const ms = performance.now() - t0;
+    if (desc) out.reverse();
+    return { data: out, comparisons: m.c, ms };
+}
