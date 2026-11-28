@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduLibrary - Sistem Peminjaman Buku Kampus</title><link rel="stylesheet" href="/static/css/style.css"></head>
+<body>
+<div class="sidebar">
+  <h2>📚 EduLibrary</h2>
+  <div class="user-box"><b id="u-nama"></b><span id="u-role"></span></div>
+  <ul>
+    <li><a href="#" onclick="showSection('dashboard')">Dashboard</a></li>
+    <li><a href="#" onclick="showSection('katalog')">Katalog Buku</a></li>
+    <li><a href="#" onclick="showSection('antrean')">Antrean</a></li>
+    <li><a href="#" onclick="showSection('pinjaman')">Peminjaman</a></li>
+    <li class="admin-only"><a href="#" onclick="showSection('anggota')">Anggota</a></li>
+    <li><a href="#" onclick="showSection('laporan')">Laporan &amp; Analisis</a></li>
+    <li style="margin-top:30px"><a href="#" onclick="logout()" style="color:#ff8a8a">Keluar</a></li>
+  </ul>
+</div>
+<div class="main-content">
+<header><h1>Sistem Informasi Peminjaman Buku Kampus</h1></header>
+
+<section id="dashboard" class="active"><h2>Dashboard</h2>
+  <div class="cards">
+    <div class="card"><h3>Total Judul</h3><p id="s-buku">0</p></div><div class="card"><h3>Total Stok</h3><p id="s-stok">0</p></div>
+    <div class="card"><h3>Antrean</h3><p id="s-antrean">0</p></div><div class="card"><h3>Dipinjam</h3><p id="s-aktif">0</p></div>
+    <div class="card admin-only"><h3>Anggota</h3><p id="s-anggota">0</p></div><div class="card admin-only"><h3>Total Denda</h3><p id="s-denda">0</p></div>
+  </div>
+  <div class="panel"><h3>Buku per Kategori</h3><div id="chart-kat"></div></div>
+  <div class="panel"><h3>Buku Terpopuler (dipinjam)</h3><div id="chart-pop"></div></div>
+  <div class="panel"><h3>Riwayat Aktivitas <small>(Stack - LIFO)</small></h3><ul id="history-list"></ul></div>
+</section>
+
+<section id="katalog"><h2>Katalog Buku</h2>
+  <div class="form-container admin-only"><h3>Tambah / Edit Buku</h3>
+    <form id="book-form"><input type="hidden" id="b-id">
+      <input id="b-kode" placeholder="Kode (B009)" required><input id="b-judul" placeholder="Judul" required>
+      <input id="b-penulis" placeholder="Penulis" required><input id="b-kategori" placeholder="Kategori" required>
+      <input id="b-tahun" type="number" placeholder="Tahun" required><input id="b-stok" type="number" min="0" placeholder="Stok" required>
+      <button>Simpan Buku</button><button type="button" id="b-cancel" onclick="cancelEdit()" style="display:none;background:#888">Batal</button></form></div>
+  <div class="controls">
+    <div class="search-box"><input id="search-query" placeholder="Pencarian...">
+      <select id="search-type"><option value="kode">Kode</option><option value="judul">Judul</option><option value="penulis">Penulis</option></select>
+      <select id="search-algo"><option value="linear">Linear Search</option><option value="binary">Binary Search (kode, exact)</option></select>
+      <button onclick="handleSearch()">Cari</button><button onclick="resetSearch()">Reset</button></div>
+    <div class="sort-box"><select id="sort-type"><option value="judul">Judul</option><option value="stok">Stok</option><option value="tahun">Tahun</option><option value="penulis">Penulis</option></select>
+      <select id="sort-algo"><option value="merge">Merge Sort</option><option value="quick">Quick Sort</option><option value="insertion">Insertion Sort</option><option value="selection">Selection Sort</option><option value="bubble">Bubble Sort</option></select>
+      <select id="sort-dir"><option value="asc">Naik</option><option value="desc">Turun</option></select>
+      <button onclick="handleSort()">Urutkan</button></div></div>
+  <p id="algo-info" class="algo-info"></p>
+  <table><thead><tr><th>Kode</th><th>Judul</th><th>Penulis</th><th>Kategori</th><th>Tahun</th><th>Stok</th><th>Aksi</th></tr></thead><tbody id="book-body"></tbody></table>
+</section>
+
+<section id="antrean"><h2>Antrean Peminjaman</h2>
+  <div class="queue-status"><h3>Dalam antrean: <span id="q-count">0</span></h3><h4>Berikutnya: <span id="q-next">-</span></h4>
+    <button class="btn-process admin-only" onclick="processQueue()">Proses Antrean Selanjutnya</button>
+    <p class="algo-info">Urutan: Dosen didahulukan (Priority Queue), selanjutnya First-In-First-Out.</p></div>
+  <table><thead><tr><th>Posisi</th><th>Peminjam</th><th>Buku</th><th>Prioritas</th><th>Stok</th><th>Aksi</th></tr></thead><tbody id="queue-body"></tbody></table>
+</section>
+
+<section id="pinjaman"><h2 id="loan-title">Peminjaman</h2>
+  <p class="algo-info">Masa pinjam 7 hari, maksimal 3 buku (pinjaman + antrean), denda Rp1.000/hari keterlambatan.</p>
+  <table><thead><tr><th>ID</th><th>Peminjam</th><th>Buku</th><th>Dipinjam</th><th>Jatuh Tempo</th><th>Status</th><th>Denda</th><th class="admin-only">Aksi</th></tr></thead><tbody id="loan-body"></tbody></table>
+</section>
+
+<section id="anggota" class="admin-only"><h2>Daftar Anggota</h2>
+  <table><thead><tr><th>Username</th><th>Nama</th><th>Role</th><th>Pinjaman Aktif</th><th>Terdaftar</th></tr></thead><tbody id="user-body"></tbody></table>
+</section>
+
+<section id="laporan"><h2>Laporan &amp; Analisis</h2>
+  <div class="panel"><h3>Ringkasan</h3><div id="report-summary"></div></div>
+  <div class="panel"><h3>Analisis Waktu (Big-O) - Benchmark Sorting</h3>
+    <input type="number" id="bench-n" value="2000" min="10" max="10000" style="width:120px"> data <button onclick="runBenchmark()">Jalankan Benchmark</button>
+    <table><thead><tr><th>Algoritma</th><th>Kompleksitas</th><th>Perbandingan</th><th>Waktu (ms)</th></tr></thead><tbody id="bench-body"></tbody></table></div>
+  <div class="panel"><h3>Struktur Data</h3><ul class="ds-list">
+    <li><b>Array</b> - katalog buku &amp; daftar transaksi di sisi klien</li>
+    <li><b>Priority Queue</b> - antrean (dosen &gt; mahasiswa, lalu FIFO), diurutkan di database dan dimodelkan di klien</li>
+    <li><b>Stack</b> - riwayat aktivitas, terbaru tampil paling atas</li>
+    <li><b>Hash Table</b> - indeks kode buku untuk lookup O(1)</li></ul></div>
+</section>
+</div>
+<script src="/static/js/structures.js"></script><script src="/static/js/algorithms.js"></script><script src="/static/js/app.js"></script>
+</body></html>
