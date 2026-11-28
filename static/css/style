@@ -1,0 +1,265 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f4f6f9;
+  color: #333;
+}
+
+.sidebar {
+  width: 250px;
+  background-color: #1a2b4c;
+  color: #fff;
+  padding: 20px;
+}
+
+.sidebar h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 1.2rem;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar ul li {
+  margin-bottom: 15px;
+}
+
+.sidebar ul li a {
+  color: #cfd8dc;
+  text-decoration: none;
+  font-size: 1.1rem;
+  display: block;
+  padding: 10px;
+  border-radius: 4px;
+  transition: background 0.3s;
+}
+
+.sidebar ul li a:hover {
+  background-color: #273f70;
+  color: #fff;
+}
+
+.main-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  color: #1a2b4c;
+}
+
+section {
+  display: none;
+}
+
+section.active {
+  display: block;
+}
+
+h2 {
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  border-top: 4px solid #1a2b4c;
+}
+
+.card h3 {
+  font-size: 1rem;
+  color: #7f8c8d;
+}
+
+.card p {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-top: 10px;
+  color: #1a2b4c;
+}
+
+.form-container,
+.queue-board {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.form-container h3 {
+  margin-bottom: 15px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+form input,
+form select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+form button,
+.btn-process {
+  background-color: #1a2b4c;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+form button:hover,
+.btn-process:hover {
+  background-color: #273f70;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.controls input,
+.controls select,
+.controls button {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.controls button {
+  background-color: #2980b9;
+  color: white;
+  cursor: pointer;
+  border: none;
+}
+
+.controls button:hover {
+  background-color: #3498db;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+th,
+td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background-color: #1a2b4c;
+  color: white;
+}
+
+tr:hover {
+  background-color: #f1f1f1;
+}
+
+.btn-delete {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.btn-edit {
+  background-color: #f39c12;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.queue-status {
+  margin-bottom: 15px;
+}
+
+.info-card {
+  background: #fff;
+  padding: 15px;
+  border-left: 4px solid #1a2b4c;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* ===== Tambahan v2 ===== */
+.role-box { margin-bottom: 20px; font-size: .85rem; }
+.role-box select { width: 100%; margin-top: 6px; padding: 8px; border-radius: 4px; border: none; }
+body.role-mahasiswa .admin-only { display: none !important; }
+.panel { background: #fff; border-radius: 8px; padding: 18px; margin-top: 20px; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+.panel h3 { margin-bottom: 12px; } .panel small { color: #777; font-weight: normal; }
+.bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.bar-label { width: 190px; font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-track { flex: 1; background: #e8ecf3; border-radius: 4px; height: 18px; }
+.bar-fill { background: #273f70; height: 100%; border-radius: 4px; min-width: 2px; }
+.bar-val { width: 40px; text-align: right; font-weight: 600; }
+#history-list { list-style: none; } #history-list li { padding: 6px 0; border-bottom: 1px solid #eee; font-size: .9rem; }
+#history-list span { color: #888; margin-right: 8px; font-size: .8rem; }
+.algo-info { margin: 10px 0; color: #273f70; font-size: .9rem; min-height: 1.2em; }
+.ds-list { padding-left: 20px; line-height: 1.8; }
+.empty { text-align: center; color: #888; } .ok { color: green; } .bad { color: red; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 768px) {
+  body { flex-direction: column; }
+  .sidebar { width: 100%; padding: 12px; }
+  .sidebar ul { display: flex; flex-wrap: wrap; gap: 6px; } .sidebar ul li { margin: 0; }
+  .sidebar ul li a { padding: 6px 10px; font-size: .9rem; }
+  table { display: block; overflow-x: auto; }
+  .bar-label { width: 110px; }
+}
+
+/* ===== v3: login, role, tabel ===== */
+.user-box { background: #273f70; border-radius: 6px; padding: 10px; margin-bottom: 18px; font-size: .9rem; display: flex; flex-direction: column; }
+.user-box span { color: #9fb3d9; font-size: .8rem; text-transform: capitalize; }
+body.role-member .admin-only { display: none !important; }
+tr.mine { background: #eef4ff; }
+.auth-body { display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg,#1a2b4c,#273f70); padding: 16px; }
+.auth-card { background: #fff; width: 100%; max-width: 380px; padding: 28px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.auth-card h1 { text-align: center; color: #1a2b4c; } .auth-card .sub { text-align: center; color: #777; margin-bottom: 18px; }
+.auth-card form { display: flex; flex-direction: column; gap: 10px; }
+.auth-card input, .auth-card select { padding: 10px; border: 1px solid #ccd; border-radius: 5px; font-size: 1rem; }
+.auth-card button { padding: 10px; border: 0; border-radius: 5px; background: #1a2b4c; color: #fff; cursor: pointer; font-size: 1rem; }
+.tabs { display: flex; gap: 6px; margin-bottom: 14px; } .tabs button { flex: 1; background: #e8ecf3; color: #333; } .tabs button.on { background: #1a2b4c; color: #fff; }
+.msg { color: #c0392b; min-height: 1.3em; margin-top: 10px; font-size: .9rem; } .msg.good { color: #1e8449; }
+.hint { margin-top: 14px; font-size: .8rem; color: #666; text-align: center; }
